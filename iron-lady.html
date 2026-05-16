@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Iron Lady Women's Fitness Centre & Beauty Parlour – Strong Women. Beautiful Confidence. Fitness and Beauty Under One Roof."/>
+<title>Iron Lady – Women's Fitness Centre & Beauty Parlour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES
+════════════════════════════════════════════════ */
+:root {
+  --pink:        #E91E8C;
+  --pink-light:  #FF6EC7;
+  --pink-deep:   #B5006A;
+  --pink-pale:   #FFF0F8;
+  --pink-faint:  #FDF6FB;
+  --black:       #0D0D0D;
+  --dark:        #1A1A1A;
+  --darker:      #141414;
+  --mid:         #2E2E2E;
+  --white:       #FFFFFF;
+  --off-white:   #FDF8FC;
+  --gold:        #F5C842;
+  --text-muted:  rgba(255,255,255,0.55);
+  --text-dim:    rgba(255,255,255,0.75);
+  --radius-sm:   12px;
+  --radius-md:   20px;
+  --radius-lg:   28px;
+  --shadow-pink: 0 20px 60px rgba(233,30,140,0.3);
+}
+
+/* ════════════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,textarea,select{font-family:inherit;outline:none}
+section{overflow:hidden}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:4px}
+
+/* ════════════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════════════ */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+@keyframes spin-rev{to{transform:rotate(-360deg)}}
+@keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(233,30,140,.5)}60%{box-shadow:0 0 0 16px rgba(233,30,140,0)}}
+@keyframes hero-in{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes gradient-bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes slide-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes orb-drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.96)}}
+
+/* ── Scroll reveal ── */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .75s cubic-bezier(.22,.68,0,1.2),transform .75s cubic-bezier(.22,.68,0,1.2)}
+.reveal.up{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-42px);transition:opacity .7s ease,transform .7s ease}
+.reveal-l.up{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(42px);transition:opacity .7s ease,transform .7s ease}
+.reveal-r.up{opacity:1;transform:none}
+
+/* ════════════════════════════════════════════════
+   NAVBAR
+════════════════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5vw;
+  transition:background .4s,backdrop-filter .4s,border-color .4s;
+}
+#navbar.scrolled{
+  background:rgba(13,13,13,.95);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(233,30,140,.2);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-icon{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:17px;
+  box-shadow:0 0 20px rgba(233,30,140,.5);
+  flex-shrink:0;
+}
+.logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:700;color:#fff;letter-spacing:.5px;
+}
+.logo-text span{color:var(--pink-light)}
+
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{
+  color:rgba(255,255,255,.8);font-size:13px;font-weight:500;letter-spacing:.4px;
+  transition:color .2s;position:relative;padding-bottom:3px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;
+  background:var(--pink-light);transition:width .3s;
+}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+  color:#fff!important;padding:9px 24px!important;border-radius:50px;
+  font-weight:600!important;letter-spacing:.4px;
+  box-shadow:0 4px 20px rgba(233,30,140,.4);
+  transition:transform .25s,box-shadow .25s!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 8px 28px rgba(233,30,140,.6)!important}
+
+/* Hamburger */
+#ham{display:none;background:none;color:#fff;font-size:22px;z-index:10}
+.mobile-menu{
+  display:none;background:rgba(13,13,13,.98);
+  padding:12px 5vw 28px;border-top:1px solid rgba(233,30,140,.2);
+}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:rgba(255,255,255,.8);padding:13px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mobile-menu a:last-child{border-bottom:none}
+
+/* ════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════ */
+#home{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;
+  background:linear-gradient(135deg,#0d0d0d 0%,#1a0012 45%,#240018 100%);
+  padding:0 6vw;padding-top:72px;
+}
+
+/* Background orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb1{width:650px;height:650px;background:var(--pink);opacity:.14;left:-8%;top:10%;animation:orb-drift 9s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:var(--pink-deep);opacity:.18;right:-5%;bottom:5%;animation:orb-drift 11s ease-in-out infinite reverse}
+.orb3{width:300px;height:300px;background:var(--pink-light);opacity:.09;left:40%;top:60%;animation:orb-drift 7s ease-in-out infinite 3s}
+
+/* Grid overlay */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(233,30,140,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(233,30,140,.055) 1px,transparent 1px);
+  background-size:58px 58px;
+}
+
+/* Decorative rings */
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(233,30,140,.2);pointer-events:none}
+.ring1{width:480px;height:480px;right:-6%;top:8%;animation:spin-slow 25s linear infinite}
+.ring2{width:320px;height:320px;right:3%;top:18%;animation:spin-rev 18s linear infinite;opacity:.5}
+.ring3{width:160px;height:160px;right:11%;top:28%;border-color:rgba(255,110,199,.35)}
+
+/* Floating icons */
+.flt-icon{position:absolute;color:rgba(233,30,140,.5);font-size:20px;animation:float 4s ease-in-out infinite}
+
+.hero-content{position:relative;z-index:2;max-width:820px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(233,30,140,.15);border:1px solid rgba(233,30,140,.35);
+  border-radius:50px;padding:6px 18px;margin-bottom:30px;
+  animation:hero-in .8s ease both;
+}
+.hero-badge i{color:var(--pink-light);font-size:13px}
+.hero-badge span{color:var(--pink-light);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,7.5vw,96px);font-weight:700;
+  color:#fff;line-height:1.02;
+  animation:hero-in .9s ease .15s both;
+}
+.hero-h1 .shimmer-text{
+  background:linear-gradient(90deg,var(--pink),var(--pink-light),#ff9de0,var(--pink));
+  background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 3s linear infinite;
+}
+.hero-sub{
+  margin-top:22px;color:rgba(255,255,255,.68);
+  font-size:clamp(16px,2vw,21px);font-weight:300;line-height:1.65;
+  animation:hero-in .9s ease .3s both;
+}
+.hero-sub strong{color:rgba(255,255,255,.9);font-weight:500}
+.hero-btns{
+  display:flex;flex-wrap:wrap;gap:16px;margin-top:38px;
+  animation:hero-in .9s ease .45s both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+  color:#fff;padding:15px 40px;border-radius:50px;
+  font-size:15px;font-weight:600;letter-spacing:.4px;
+  box-shadow:0 8px 32px rgba(233,30,140,.5);
+  animation:pulse-ring 2.5s ease-in-out infinite;
+  transition:transform .25s,box-shadow .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(233,30,140,.65)}
+.btn-outline{
+  border:2px solid var(--pink);color:#fff;
+  padding:13px 38px;border-radius:50px;
+  font-size:15px;font-weight:500;
+  transition:background .3s,transform .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{background:var(--pink);transform:translateY(-3px)}
+
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:36px;margin-top:58px;
+  animation:hero-in .9s ease .6s both;
+}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--pink)}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+
+.scroll-cue{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:float2 2.5s ease-in-out infinite;
+}
+.scroll-cue span{font-size:10px;color:rgba(233,30,140,.6);letter-spacing:2px;text-transform:uppercase}
+.scroll-cue .scroll-line{width:1px;height:44px;background:linear-gradient(var(--pink),transparent)}
+
+/* ════════════════════════════════════════════════
+   SHARED SECTION STYLES
+════════════════════════════════════════════════ */
+.section-pad{padding:88px 6vw}
+.section-center{text-align:center;margin-bottom:60px}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(233,30,140,.12);border:1px solid rgba(233,30,140,.3);
+  border-radius:50px;padding:5px 18px;margin-bottom:18px;
+}
+.tag-pill span{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pink)}
+.section-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4.5vw,58px);font-weight:700;line-height:1.1;
+}
+.section-h2 em{color:var(--pink);font-style:italic}
+.section-sub{
+  margin-top:14px;font-size:16px;color:#777;max-width:560px;margin-left:auto;margin-right:auto;
+}
+.section-sub.light{color:rgba(255,255,255,.55)}
+
+/* dark tag pill */
+.tag-dark .tag-pill{background:rgba(233,30,140,.2)}
+
+/* ════════════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════════════ */
+#about{background:var(--off-white)}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.about-card{
+  background:#fff;border-radius:var(--radius-md);padding:34px 28px;
+  border:1px solid rgba(233,30,140,.15);
+  box-shadow:0 4px 24px rgba(233,30,140,.05);
+  transition:transform .35s,box-shadow .35s;cursor:default;
+}
+.about-card:hover{transform:translateY(-7px);box-shadow:0 20px 50px rgba(233,30,140,.18)}
+.about-icon{
+  width:54px;height:54px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(233,30,140,.15),rgba(255,110,199,.1));
+  display:flex;align-items:center;justify-content:center;
+  color:var(--pink);font-size:22px;margin-bottom:20px;
+}
+.about-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:10px}
+.about-card p{font-size:14px;color:#666;line-height:1.75}
+
+/* ════════════════════════════════════════════════
+   FITNESS SERVICES
+════════════════════════════════════════════════ */
+#services{background:var(--black)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:22px}
+.service-card{
+  background:var(--dark);border-radius:var(--radius-md);padding:34px 30px;
+  border:1px solid rgba(233,30,140,.18);position:relative;overflow:hidden;
+  transition:transform .35s,border-color .35s,box-shadow .35s;cursor:default;
+}
+.service-card::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:90px;height:90px;border-radius:50%;
+  background:rgba(233,30,140,.08);transition:transform .4s;
+}
+.service-card:hover{transform:translateY(-7px);border-color:var(--pink);box-shadow:var(--shadow-pink)}
+.service-card:hover::before{transform:scale(2)}
+.service-icon{
+  width:62px;height:62px;border-radius:18px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:26px;margin-bottom:22px;
+  box-shadow:0 8px 26px rgba(233,30,140,.45);
+}
+.service-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:10px}
+.service-card p{font-size:14px;color:var(--text-muted);line-height:1.75}
+
+/* ════════════════════════════════════════════════
+   BEAUTY PARLOUR
+════════════════════════════════════════════════ */
+#beauty-parlour{background:var(--pink-pale)}
+.beauty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:22px}
+.beauty-card{
+  background:#fff;border-radius:var(--radius-md);padding:34px 28px;
+  border:1px solid rgba(233,30,140,.18);position:relative;overflow:hidden;
+  box-shadow:0 2px 16px rgba(233,30,140,.07);
+  transition:transform .35s,border-color .35s,box-shadow .35s;cursor:default;
+}
+.beauty-card::after{
+  content:'';position:absolute;bottom:-28px;right:-28px;
+  width:80px;height:80px;border-radius:50%;background:rgba(255,110,199,.1);
+}
+.beauty-card:hover{transform:translateY(-7px);border-color:var(--pink);box-shadow:0 20px 50px rgba(233,30,140,.2)}
+.beauty-icon{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(233,30,140,.12),rgba(255,110,199,.08));
+  border:1.5px solid rgba(233,30,140,.3);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--pink);font-size:22px;margin-bottom:20px;
+}
+.beauty-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:10px}
+.beauty-card p{font-size:14px;color:#777;line-height:1.75}
+
+/* ════════════════════════════════════════════════
+   MEMBERSHIP
+════════════════════════════════════════════════ */
+#membership{background:var(--darker)}
+.plans-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+.plan-card{
+  flex:1 1 290px;max-width:340px;border-radius:var(--radius-lg);padding:42px 34px;
+  border:1px solid rgba(233,30,140,.25);background:var(--mid);
+  position:relative;overflow:hidden;
+  transition:transform .35s;cursor:default;
+}
+.plan-card:hover{transform:translateY(-9px)}
+.plan-card.popular{
+  background:linear-gradient(150deg,var(--pink) 0%,var(--pink-deep) 100%);
+  border:none;
+  box-shadow:0 28px 70px rgba(233,30,140,.5);
+}
+.popular-badge{
+  position:absolute;top:18px;right:18px;
+  background:rgba(255,255,255,.22);border-radius:50px;
+  padding:4px 14px;font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:#fff;
+}
+.plan-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:6px}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin-bottom:30px}
+.plan-amount{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:700;color:#fff;line-height:1}
+.plan-period{font-size:14px;color:rgba(255,255,255,.6)}
+.plan-feature{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.plan-feature i{color:var(--pink);flex-shrink:0;margin-top:3px;font-size:14px}
+.plan-card.popular .plan-feature i{color:rgba(255,255,255,.9)}
+.plan-feature span{font-size:14px;color:rgba(255,255,255,.7);line-height:1.55}
+.plan-card.popular .plan-feature span{color:rgba(255,255,255,.88)}
+.plan-btn{
+  width:100%;padding:15px;border-radius:50px;margin-top:28px;
+  font-size:15px;font-weight:600;color:#fff;letter-spacing:.4px;
+  transition:opacity .25s,transform .25s;
+}
+.plan-btn.dark{background:linear-gradient(135deg,var(--pink),var(--pink-deep));box-shadow:0 8px 26px rgba(233,30,140,.45)}
+.plan-btn.light{background:rgba(255,255,255,.22)}
+.plan-btn:hover{opacity:.85;transform:translateY(-2px)}
+
+/* ════════════════════════════════════════════════
+   GALLERY
+════════════════════════════════════════════════ */
+#gallery{background:var(--off-white)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gallery-item{
+  border-radius:var(--radius-md);overflow:hidden;
+  position:relative;height:230px;cursor:pointer;
+  border:1px solid rgba(233,30,140,.15);
+}
+.gallery-bg{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:38px;transition:transform .4s;
+}
+.gallery-item:hover .gallery-bg{transform:scale(1.06)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(233,30,140,.88),rgba(181,0,106,.88));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;opacity:0;transition:opacity .35s;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:#fff}
+.gallery-overlay .divider{width:32px;height:2px;background:rgba(255,255,255,.7)}
+.gallery-label{
+  position:absolute;bottom:14px;left:14px;right:14px;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
+  border-radius:8px;padding:7px 14px;
+  color:#fff;font-size:13px;font-weight:500;
+}
+
+/* ════════════════════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════════════════════ */
+#testimonials{background:var(--black)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.testi-card{
+  background:var(--dark);border-radius:var(--radius-md);padding:34px 28px;
+  border:1px solid rgba(233,30,140,.18);
+  transition:transform .35s,box-shadow .35s;cursor:default;
+}
+.testi-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-pink)}
+.stars{display:flex;gap:3px;margin-bottom:18px;color:var(--gold);font-size:14px}
+.testi-text{font-size:14px;color:rgba(255,255,255,.68);line-height:1.82;font-style:italic;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:13px}
+.testi-avatar{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:17px;font-weight:700;font-family:'Cormorant Garamond',serif;
+}
+.testi-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:#fff}
+.testi-role{font-size:12px;color:rgba(233,30,140,.8);margin-top:2px}
+
+/* ════════════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════════════ */
+#contact{background:var(--dark)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-info-item{
+  display:flex;align-items:flex-start;gap:16px;margin-bottom:22px;
+  padding:18px 22px;border-radius:16px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(233,30,140,.18);
+  transition:border-color .3s;text-decoration:none;
+}
+.contact-info-item:hover{border-color:var(--pink)}
+.ci-icon{color:var(--pink);font-size:18px;flex-shrink:0;margin-top:2px}
+.ci-label{font-size:11px;color:rgba(233,30,140,.75);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.ci-val{font-size:14px;color:rgba(255,255,255,.8);line-height:1.55}
+.map-wrap{border-radius:16px;overflow:hidden;border:1px solid rgba(233,30,140,.25);margin-top:8px}
+.map-wrap iframe{display:block;width:100%;height:200px;border:none}
+
+/* Form */
+.form-box{
+  background:rgba(255,255,255,.04);border-radius:24px;padding:38px 34px;
+  border:1px solid rgba(233,30,140,.18);
+}
+.form-box h3{
+  font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;
+  color:#fff;margin-bottom:26px;
+}
+.form-group{margin-bottom:18px}
+.form-group input,.form-group textarea{
+  width:100%;padding:14px 18px;border-radius:var(--radius-sm);
+  border:1.5px solid rgba(233,30,140,.25);background:rgba(255,255,255,.06);
+  color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;
+  transition:border-color .25s;
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.35)}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--pink)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{
+  width:100%;padding:15px;border-radius:50px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+  color:#fff;font-size:15px;font-weight:600;letter-spacing:.4px;
+  box-shadow:0 8px 28px rgba(233,30,140,.45);
+  transition:opacity .25s,transform .25s;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  margin-top:22px;
+}
+.form-submit:hover{opacity:.88;transform:translateY(-2px)}
+.form-success{
+  display:none;text-align:center;padding:40px 0;
+}
+.form-success i{font-size:52px;color:var(--pink);margin-bottom:16px;display:block}
+.form-success h4{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff;margin-bottom:8px}
+.form-success p{font-size:14px;color:rgba(255,255,255,.55)}
+
+/* ════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════ */
+footer{background:var(--black);padding:56px 6vw 28px;border-top:1px solid rgba(233,30,140,.2)}
+.footer-top{display:flex;flex-wrap:wrap;gap:36px;margin-bottom:42px}
+.footer-brand{max-width:290px}
+.footer-logo{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.8}
+.social-row{display:flex;gap:12px;margin-top:20px}
+.social-btn{
+  width:40px;height:40px;border-radius:10px;
+  background:rgba(233,30,140,.15);border:1px solid rgba(233,30,140,.3);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--pink);font-size:15px;
+  transition:background .25s,color .25s;cursor:pointer;
+}
+.social-btn:hover{background:var(--pink);color:#fff}
+.footer-col h4{color:#fff;font-size:14px;font-weight:600;letter-spacing:.5px;margin-bottom:18px}
+.footer-col a{display:block;color:rgba(255,255,255,.42);font-size:13px;margin-bottom:10px;transition:color .2s}
+.footer-col a:hover{color:var(--pink)}
+.hours-row{margin-bottom:14px}
+.hours-day{font-size:11px;color:var(--pink);font-weight:600;letter-spacing:.5px}
+.hours-time{font-size:13px;color:rgba(255,255,255,.45)}
+.footer-bottom{border-top:1px solid rgba(233,30,140,.12);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.28)}
+.footer-bottom span{font-size:12px;color:rgba(233,30,140,.6)}
+
+/* ════════════════════════════════════════════════
+   FLOATING BUTTONS
+════════════════════════════════════════════════ */
+.float-wa{
+  position:fixed;bottom:90px;right:22px;z-index:999;
+  width:54px;height:54px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);
+  animation:pulse-ring 2.5s ease-in-out infinite;
+  transition:transform .25s;cursor:pointer;
+}
+.float-wa:hover{transform:scale(1.12)}
+.float-top{
+  position:fixed;bottom:26px;right:22px;z-index:999;
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 6px 24px rgba(233,30,140,.45);
+  opacity:0;pointer-events:none;
+  transition:opacity .35s,transform .25s;cursor:pointer;
+}
+.float-top.show{opacity:1;pointer-events:all}
+.float-top:hover{transform:scale(1.1)}
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  #ham{display:block}
+  .contact-grid{grid-template-columns:1fr}
+  .ring,.flt-icon{display:none}
+}
+@media(max-width:600px){
+  .section-pad{padding:64px 5vw}
+  .hero-stats{gap:24px}
+  .stat-num{font-size:30px}
+  .hero-h1{font-size:40px}
+  .footer-top{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon"><i class="fas fa-crown"></i></div>
+      <div class="logo-text">Iron <span>Lady</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#membership">Membership</a>
+      <a href="#beauty-parlour">Beauty Parlour</a>
+      <a href="#contact">Contact</a>
+      <a href="#membership" class="nav-cta">Join Now</a>
+    </div>
+    <button id="ham" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#membership" onclick="closeMobile()">Membership</a>
+    <a href="#beauty-parlour" onclick="closeMobile()">Beauty Parlour</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="home">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-grid"></div>
+  <div class="ring ring1"></div>
+  <div class="ring ring2"></div>
+  <div class="ring ring3"></div>
+  <!-- Floating icons -->
+  <i class="fas fa-dumbbell flt-icon" style="left:8%;top:22%;animation-delay:0s"></i>
+  <i class="fas fa-heart flt-icon" style="left:83%;top:28%;font-size:16px;animation-delay:1s"></i>
+  <i class="fas fa-bolt flt-icon" style="left:12%;top:74%;animation-delay:2s"></i>
+  <i class="fas fa-star flt-icon" style="left:78%;top:70%;font-size:15px;animation-delay:.5s"></i>
+  <i class="fas fa-spa flt-icon" style="left:48%;top:83%;font-size:17px;animation-delay:1.5s"></i>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-sparkles"></i>
+      <span>Women-Only Fitness &amp; Beauty</span>
+    </div>
+    <h1 class="hero-h1">
+      Strong Women.<br>
+      <span class="shimmer-text">Beautiful Confidence.</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>Fitness and Beauty Under One Roof</strong><br>
+      Empowering women through health, strength, and self-care.
+    </p>
+    <div class="hero-btns">
+      <a href="#membership" class="btn-primary"><i class="fas fa-crown"></i> Join Now</a>
+      <a href="#services" class="btn-outline"><i class="fas fa-dumbbell"></i> View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">500+</div><div class="stat-lbl">Happy Members</div></div>
+      <div><div class="stat-num">10+</div><div class="stat-lbl">Expert Trainers</div></div>
+      <div><div class="stat-num">5★</div><div class="stat-lbl">Rated Service</div></div>
+      <div><div class="stat-num">6+</div><div class="stat-lbl">Years of Trust</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about" class="section-pad">
+  <div class="section-center reveal">
+    <div class="tag-pill"><i class="fas fa-heart" style="color:var(--pink);font-size:11px"></i><span>Who We Are</span></div>
+    <h2 class="section-h2">More Than a <em>Gym</em></h2>
+    <p class="section-sub">Iron Lady is where your strength meets your beauty — a complete wellness destination crafted exclusively for women.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card reveal" style="transition-delay:.05s">
+      <div class="about-icon"><i class="fas fa-shield-halved"></i></div>
+      <h3>Women-Only Space</h3>
+      <p>A safe, comfortable environment exclusively for women to train freely, without hesitation or judgement.</p>
+    </div>
+    <div class="about-card reveal" style="transition-delay:.12s">
+      <div class="about-icon"><i class="fas fa-certificate"></i></div>
+      <h3>Certified Trainers</h3>
+      <p>Our expert trainers are certified professionals dedicated to guiding your fitness journey every step of the way.</p>
+    </div>
+    <div class="about-card reveal" style="transition-delay:.19s">
+      <div class="about-icon"><i class="fas fa-leaf"></i></div>
+      <h3>Safe &amp; Comfortable</h3>
+      <p>A welcoming, hygienic atmosphere designed to make every woman feel at home from day one.</p>
+    </div>
+    <div class="about-card reveal" style="transition-delay:.26s">
+      <div class="about-icon"><i class="fas fa-sparkles"></i></div>
+      <h3>Beauty Care</h3>
+      <p>Full-service beauty parlour for skin, hair, makeup, and bridal services — all under one luxurious roof.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FITNESS SERVICES ══════════════ -->
+<section id="services" class="section-pad" style="background:var(--black)">
+  <div class="section-center tag-dark reveal">
+    <div class="tag-pill"><i class="fas fa-dumbbell" style="color:var(--pink);font-size:11px"></i><span>Fitness Services</span></div>
+    <h2 class="section-h2" style="color:#fff">Train with <em>Purpose</em></h2>
+    <p class="section-sub light">Expert-led programs designed to transform your body and elevate your confidence.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" style="transition-delay:.04s">
+      <div class="service-icon"><i class="fas fa-fire"></i></div>
+      <h3>Weight Loss Training</h3>
+      <p>Structured programs to shed fat and tone your body with proven, science-backed techniques.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.10s">
+      <div class="service-icon"><i class="fas fa-bolt"></i></div>
+      <h3>Cardio Workouts</h3>
+      <p>High-energy cardio sessions designed to boost stamina and burn calories fast and efficiently.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.16s">
+      <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+      <h3>Strength Training</h3>
+      <p>Build lean muscle and increase your overall strength with guided lifting and resistance work.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.22s">
+      <div class="service-icon"><i class="fas fa-music"></i></div>
+      <h3>Yoga &amp; Zumba</h3>
+      <p>Dance and flow your way to fitness with our energetic and fun group classes every week.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.28s">
+      <div class="service-icon"><i class="fas fa-user"></i></div>
+      <h3>Personal Training</h3>
+      <p>One-on-one sessions tailored to your unique goals and fitness level for maximum results.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.34s">
+      <div class="service-icon"><i class="fas fa-apple-whole"></i></div>
+      <h3>Diet Guidance</h3>
+      <p>Personalized nutrition plans by certified dietitians to fuel your goals and optimise recovery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BEAUTY PARLOUR ══════════════ -->
+<section id="beauty-parlour" class="section-pad" style="background:var(--pink-pale)">
+  <div class="section-center reveal">
+    <div class="tag-pill"><i class="fas fa-wand-magic-sparkles" style="color:var(--pink);font-size:11px"></i><span>Beauty Parlour</span></div>
+    <h2 class="section-h2">Glow from the <em>Inside Out</em></h2>
+    <p class="section-sub">Indulge in our premium beauty services crafted to make you feel utterly radiant every day.</p>
+  </div>
+  <div class="beauty-grid">
+    <div class="beauty-card reveal" style="transition-delay:.04s">
+      <div class="beauty-icon"><i class="fas fa-spa"></i></div>
+      <h3>Facial &amp; Cleanup</h3>
+      <p>Glow-boosting facials and deep-cleanse treatments for radiant, healthy-looking skin.</p>
+    </div>
+    <div class="beauty-card reveal" style="transition-delay:.10s">
+      <div class="beauty-icon"><i class="fas fa-crown"></i></div>
+      <h3>Bridal Makeup</h3>
+      <p>Stunning bridal transformations crafted to make you shine your most beautiful on your special day.</p>
+    </div>
+    <div class="beauty-card reveal" style="transition-delay:.16s">
+      <div class="beauty-icon"><i class="fas fa-soap"></i></div>
+      <h3>Hair Spa</h3>
+      <p>Nourishing spa treatments to restore shine, strength, and vitality to your precious hair.</p>
+    </div>
+    <div class="beauty-card reveal" style="transition-delay:.22s">
+      <div class="beauty-icon"><i class="fas fa-scissors"></i></div>
+      <h3>Hair Cutting &amp; Styling</h3>
+      <p>Trendy cuts and expert styling to perfectly frame your beautiful face and personality.</p>
+    </div>
+    <div class="beauty-card reveal" style="transition-delay:.28s">
+      <div class="beauty-icon"><i class="fas fa-star"></i></div>
+      <h3>Skin Care</h3>
+      <p>Advanced treatments for brightening, anti-aging, and deep hydration for every skin type.</p>
+    </div>
+    <div class="beauty-card reveal" style="transition-delay:.34s">
+      <div class="beauty-icon"><i class="fas fa-hand-sparkles"></i></div>
+      <h3>Mehndi Design</h3>
+      <p>Intricate and artistic mehndi patterns crafted for every occasion — from casual to bridal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MEMBERSHIP ══════════════ -->
+<section id="membership" class="section-pad" style="background:var(--darker)">
+  <div class="section-center tag-dark reveal">
+    <div class="tag-pill"><i class="fas fa-gem" style="color:var(--pink);font-size:11px"></i><span>Membership Plans</span></div>
+    <h2 class="section-h2" style="color:#fff">Invest in <em>Yourself</em></h2>
+    <p class="section-sub light">Flexible plans to fit every lifestyle and budget. No long-term lock-ins.</p>
+  </div>
+  <div class="plans-grid">
+    <!-- Basic -->
+    <div class="plan-card reveal" style="transition-delay:.05s">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price"><span class="plan-amount">₹999</span><span class="plan-period">/month</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Gym Access (6 AM – 8 PM)</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>2 Group Classes / Week</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Locker Facility</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Fitness Assessment</span></div>
+      <button class="plan-btn dark" onclick="location.href='#contact'">Join Now</button>
+    </div>
+    <!-- Standard (popular) -->
+    <div class="plan-card popular reveal" style="transition-delay:.12s">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Standard</div>
+      <div class="plan-price"><span class="plan-amount">₹1,799</span><span class="plan-period">/month</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Unlimited Gym Access</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Unlimited Group Classes</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Personal Trainer (2x / month)</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Diet Consultation</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Locker + Towel Service</span></div>
+      <button class="plan-btn light" onclick="location.href='#contact'">Join Now</button>
+    </div>
+    <!-- Premium -->
+    <div class="plan-card reveal" style="transition-delay:.19s">
+      <div class="plan-name">Premium</div>
+      <div class="plan-price"><span class="plan-amount">₹2,999</span><span class="plan-period">/month</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>All Standard Benefits</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Personal Trainer (Daily)</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Beauty Parlour Discount 20%</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Custom Nutrition Meal Plan</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Priority Booking</span></div>
+      <div class="plan-feature"><i class="fas fa-circle-check"></i><span>Steam &amp; Sauna Access</span></div>
+      <button class="plan-btn dark" onclick="location.href='#contact'">Join Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ GALLERY ══════════════ -->
+<section id="gallery" class="section-pad" style="background:var(--off-white)">
+  <div class="section-center reveal">
+    <div class="tag-pill"><i class="fas fa-images" style="color:var(--pink);font-size:11px"></i><span>Gallery</span></div>
+    <h2 class="section-h2">Inside <em>Iron Lady</em></h2>
+    <p class="section-sub">A glimpse of our world-class facilities and transformative services.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal" style="transition-delay:.04s">
+      <div class="gallery-bg" style="background:linear-gradient(135deg,#1a0010,#3d0028)">
+        <i class="fas fa-dumbbell" style="color:rgba(233,30,140,.55)"></i>
+      </div>
+      <div class="gallery-overlay"><h4>Weight Training</h4><div class="divider"></div></div>
+      <div class="gallery-label">Weight Training</div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:.09s">
+      <div class="gallery-bg" style="background:linear-gradient(135deg,#0d0d22,#1a1a40)">
+        <i class="fas fa-bolt" style="color:rgba(233,30,140,.5);font-size:40px"></i>
+      </div>
+      <div class="gallery-overlay"><h4>Cardio Zone</h4><div class="divider"></div></div>
+      <div class="gallery-label">Cardio Zone</div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:.14s">
+      <div class="gallery-bg" style="background:linear-gradient(135deg,#001a0e,#003d22)">
+        <i class="fas fa-spa" style="color:rgba(233,30,140,.5);font-size:38px"></i>
+      </div>
+      <div class="gallery-overlay"><h4>Yoga Studio</h4><div class="divider"></div></div>
+      <div class="gallery-label">Yoga Studio</div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:.19s">
+      <div class="gallery-bg" style="background:linear-gradient(135deg,#1a001a,#3d003d)">
+        <i class="fas fa-crown" style="color:rgba(233,30,140,.55);font-size:38px"></i>
+      </div>
+      <div class="gallery-overlay"><h4>Bridal Makeup</h4><div class="divider"></div></div>
+      <div class="gallery-label">Bridal Makeup</div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:.24s">
+      <div class="gallery-bg" style="background:linear-gradient(135deg,#1a0a00,#3d1a00)">
+        <i class="fas fa-music" style="color:rgba(233,30,140,.5);font-size:38px"></i>
+      </div>
+      <div class="gallery-overlay"><h4>Zumba Class</h4><div class="divider"></div></div>
+      <div class="gallery-label">Zumba Class</div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:.29s">
+      <div class="gallery-bg" style="background:linear-gradient(135deg,#00101a,#00283d)">
+        <i class="fas fa-wand-magic-sparkles" style="color:rgba(233,30,140,.5);font-size:38px"></i>
+      </div>
+      <div class="gallery-overlay"><h4>Beauty Lounge</h4><div class="divider"></div></div>
+      <div class="gallery-label">Beauty Lounge</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section id="testimonials" class="section-pad" style="background:var(--black)">
+  <div class="section-center tag-dark reveal">
+    <div class="tag-pill"><i class="fas fa-star" style="color:var(--pink);font-size:11px"></i><span>Testimonials</span></div>
+    <h2 class="section-h2" style="color:#fff">What Our <em>Members Say</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal" style="transition-delay:.04s">
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="testi-text">"Iron Lady completely transformed my life! The trainers are incredibly supportive and the atmosphere is so welcoming. Lost 12 kg in just 4 months!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">Member since 2022</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.10s">
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="testi-text">"Best decision I ever made. The yoga and zumba classes are so fun, and the beauty parlour is world-class. Truly fitness and beauty under one roof!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">K</div>
+        <div>
+          <div class="testi-name">Kavitha R.</div>
+          <div class="testi-role">Premium Member</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.16s">
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="testi-text">"The personal training sessions are exceptional. My trainer understands my goals perfectly. The bridal makeup for my wedding day was absolutely stunning!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <div class="testi-name">Meena Nair</div>
+          <div class="testi-role">Member since 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.22s">
+      <div class="stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="testi-text">"Affordable, clean, and motivating. I never felt judged here. The certified trainers genuinely care about your progress. Highly recommended to all women!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">D</div>
+        <div>
+          <div class="testi-name">Divya Lakshmi</div>
+          <div class="testi-role">Basic Member</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section id="contact" class="section-pad" style="background:var(--dark)">
+  <div class="section-center tag-dark reveal">
+    <div class="tag-pill"><i class="fas fa-envelope" style="color:var(--pink);font-size:11px"></i><span>Contact Us</span></div>
+    <h2 class="section-h2" style="color:#fff">Get in <em>Touch</em></h2>
+  </div>
+  <div class="contact-grid">
+    <!-- Info -->
+    <div class="reveal-l">
+      <a class="contact-info-item" href="tel:+919876543210">
+        <i class="fas fa-phone ci-icon"></i>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-val">+91 98765 43210</div>
+        </div>
+      </a>
+      <a class="contact-info-item" href="https://wa.me/919876543210" target="_blank">
+        <i class="fab fa-whatsapp ci-icon" style="color:#25D366;font-size:20px"></i>
+        <div>
+          <div class="ci-label">WhatsApp</div>
+          <div class="ci-val">Chat with us instantly</div>
+        </div>
+      </a>
+      <a class="contact-info-item" href="mailto:hello@ironlady.in">
+        <i class="fas fa-envelope ci-icon"></i>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val">hello@ironlady.in</div>
+        </div>
+      </a>
+      <a class="contact-info-item" href="#">
+        <i class="fas fa-location-dot ci-icon"></i>
+        <div>
+          <div class="ci-label">Address</div>
+          <div class="ci-val">42, Anna Nagar Main Road,<br>Chennai – 600 040, Tamil Nadu</div>
+        </div>
+      </a>
+      <a class="contact-info-item" href="#">
+        <i class="fas fa-clock ci-icon"></i>
+        <div>
+          <div class="ci-label">Business Hours</div>
+          <div class="ci-val">Mon–Sat: 5:30 AM – 9:00 PM<br>Sunday: 7:00 AM – 1:00 PM</div>
+        </div>
+      </a>
+      <div class="map-wrap">
+        <iframe
+          title="Iron Lady Location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.84916296526!2d80.00727!3d13.0827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b6863d433!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1699000000000!5m2!1sen!2sin"
+          loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-box reveal-r">
+      <h3>Send a Message</h3>
+      <div id="contactForm">
+        <div class="form-group">
+          <input type="text" id="fname" placeholder="Your Full Name" required/>
+        </div>
+        <div class="form-group">
+          <input type="email" id="femail" placeholder="Email Address" required/>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="fphone" placeholder="Phone Number"/>
+        </div>
+        <div class="form-group">
+          <textarea id="fmsg" placeholder="Your Message" required></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <i class="fas fa-circle-check"></i>
+        <h4>Message Sent!</h4>
+        <p>We'll get back to you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-icon"><i class="fas fa-crown"></i></div>
+        <div class="logo-text">Iron <span>Lady</span></div>
+      </div>
+      <p>Women's Fitness Centre & Beauty Parlour. Empowering every woman to be her strongest, most beautiful self.</p>
+      <div class="social-row">
+        <a class="social-btn" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a class="social-btn" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a class="social-btn" href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a class="social-btn" href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Fitness Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#membership">Membership</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <a href="#services">Weight Loss</a>
+      <a href="#services">Cardio Workouts</a>
+      <a href="#services">Yoga &amp; Zumba</a>
+      <a href="#beauty-parlour">Bridal Makeup</a>
+      <a href="#beauty-parlour">Hair Spa</a>
+      <a href="#beauty-parlour">Mehndi Design</a>
+    </div>
+    <div class="footer-col">
+      <h4>Business Hours</h4>
+      <div class="hours-row">
+        <div class="hours-day">Monday – Friday</div>
+        <div class="hours-time">5:30 AM – 9:00 PM</div>
+      </div>
+      <div class="hours-row">
+        <div class="hours-day">Saturday</div>
+        <div class="hours-time">6:00 AM – 8:00 PM</div>
+      </div>
+      <div class="hours-row">
+        <div class="hours-day">Sunday</div>
+        <div class="hours-time">7:00 AM – 1:00 PM</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Iron Lady Women's Fitness Centre & Beauty Parlour. All rights reserved.</p>
+    <span>Designed with ♥ for strong women everywhere</span>
+  </div>
+</footer>
+
+<!-- ══════════════ FLOATING BUTTONS ══════════════ -->
+<a class="float-wa" href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<button class="float-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ── Navbar scroll effect ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('scrollTopBtn').classList.toggle('show', window.scrollY > 400);
+});
+
+/* ── Hamburger menu ── */
+const ham = document.getElementById('ham');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+ham.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  ham.innerHTML = menuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+function closeMobile() {
+  menuOpen = false;
+  mobileMenu.classList.remove('open');
+  ham.innerHTML = '<i class="fas fa-bars"></i>';
+}
+
+/* ── Scroll reveal ── */
+const reveals = document.querySelectorAll('.reveal, .reveal-l, .reveal-r');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('up');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+/* ── Contact form ── */
+function submitForm() {
+  const name  = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const msg   = document.getElementById('fmsg').value.trim();
+  if (!name || !email || !msg) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+  const btn = document.querySelector('.form-submit');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }, 1300);
+}
+
+/* ── Active nav link highlight ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'var(--pink-light)' : '';
+  });
+});
+
+/* ── Smooth stagger for grid cards on load ── */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.service-card, .beauty-card, .about-card, .testi-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.06) + 's';
+  });
+});
+</script>
+</body>
+</html>
